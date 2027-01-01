@@ -1,0 +1,355 @@
+schema_version: "1.0"
+id: anastasya_odette_danica_alyosha_standard
+name: "Anastasya / Odette / Danica / Alyosha Standard 19.9s Rotation"
+source: "GxG Noir GN4C & GNCS TC sheets (Anastasya tabs) - Alyosha EQ (1.4s) -> Odette E[E] (2.3s) -> Danica Q (3.25s) -> Anastasya hE Q 2[N3D] 2[N3E] 2[N3D] N3 (12.95s)"
+duration_s: 19.90
+team_characters:
+  - anastasya
+  - odette
+  - danica
+  - alyosha
+resonance_enabled: true
+
+sequence:
+  # 1. Alyosha Setup (0.0s - 1.4s): Tap E -> Q (Noblesse 12s until 12.7s + C6 Hunter's Precision 16s until 16.7s)
+  # Steady-state Polestar Field (8 stacks -> 1.80x, matching GNCS Anastasya O11=1.79)
+  # and Tenacity 4pc carry-over from Danica's 25s Storm Anchor.
+  - time_s: 0.0
+    actor: alyosha
+    action_id: skill_cast
+    hit_count: 1
+    buff_events:
+      - event_id: polestar_field_trigger
+        source_actor: danica
+        duration_s: 20.0
+        stacks: 8
+      - event_id: tenacity_4pc_trigger
+        source_actor: danica
+        duration_s: 20.0
+
+  - time_s: 0.7
+    actor: alyosha
+    action_id: burst_thunder_ground
+    hit_count: 1
+    buff_events:
+      - event_id: noblesse_4pc_trigger
+        source_actor: alyosha
+        duration_s: 12.0
+      - event_id: alyosha_hunters_precision
+        source_actor: alyosha
+        duration_s: 16.0
+        stacks: 2
+
+  # 2. Odette Setup (1.4s - 3.7s): E -> [E] (Heart of the Furnace 4pc + Finale SC on-field)
+  - time_s: 1.4
+    actor: odette
+    action_id: skill_initial
+    hit_count: 1
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+    buff_events:
+      - event_id: heart_of_furnace_trigger
+        source_actor: odette
+        duration_s: 12.0
+      - event_id: odette_skill_trigger
+        source_actor: odette
+        duration_s: 20.0
+
+  - time_s: 2.5
+    actor: odette
+    action_id: skill_coda_tick
+    hit_count: 1
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 3.0
+    actor: odette
+    action_id: skill_coda_stellar
+    hit_count: 1
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+    buff_events:
+      - event_id: heart_of_furnace_trigger
+        source_actor: odette
+        duration_s: 12.0
+
+  # 3. Danica Setup (3.7s - 6.95s): Entry Skill (SC) -> Q (Burst 1/2-4/5 + SC Burst 1/2 + Flat ATK share)
+  - time_s: 3.7
+    actor: danica
+    action_id: sc_entry_skill
+    hit_count: 1
+    extra_tags: [stellar_conduct_aura]
+    buff_events:
+      - event_id: tenacity_4pc_trigger
+        source_actor: danica
+        duration_s: 20.0
+
+  - time_s: 4.8
+    actor: danica
+    action_id: burst_1
+    hit_count: 1
+    extra_tags: [stellar_conduct_aura]
+    buff_events:
+      - event_id: danica_burst_trigger
+        source_actor: danica
+        duration_s: 18.0
+
+  - time_s: 5.2
+    actor: danica
+    action_id: burst_2_4
+    hit_count: 3
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 5.6
+    actor: danica
+    action_id: burst_5
+    hit_count: 1
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 5.9
+    actor: danica
+    action_id: sc_burst_1
+    hit_count: 1
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 6.4
+    actor: danica
+    action_id: sc_burst_2
+    hit_count: 1
+    extra_tags: [stellar_conduct_aura]
+
+  # 4. Anastasya On-Field Honor Combo (6.95s - 19.90s): hE Q 2[N3D] 2[N3E] 2[N3D] N3 (7x N3 strings)
+  - time_s: 6.95
+    actor: anastasya
+    action_id: skill_hold
+    hit_count: 1
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura, harp_proc]
+    buff_events:
+      - event_id: anastasya_skill_honor
+        source_actor: anastasya
+        duration_s: 20.0
+
+  - time_s: 7.7
+    actor: anastasya
+    action_id: burst_evernight_stellar
+    hit_count: 1
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 8.1
+    actor: anastasya
+    action_id: palestar_edict_doom_1_cryo
+    hit_count: 5
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  # Early N3 Window (4x N3 strings + mid off-field ticks, inside Noblesse 12s window until 12.7s)
+  - time_s: 9.0
+    actor: anastasya
+    action_id: stance_n1
+    hit_count: 4
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 9.4
+    actor: anastasya
+    action_id: stance_n2
+    hit_count: 8
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 9.8
+    actor: anastasya
+    action_id: stance_n3
+    hit_count: 4
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 10.2
+    actor: anastasya
+    action_id: sc_n1
+    hit_count: 4
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 10.5
+    actor: odette
+    action_id: skill_plume
+    hit_count: 3
+    is_on_field: false
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+    buff_events:
+      - event_id: heart_of_furnace_trigger
+        source_actor: odette
+        duration_s: 12.0
+
+  - time_s: 10.6
+    actor: anastasya
+    action_id: sc_n2
+    hit_count: 4
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 10.8
+    actor: odette
+    action_id: skill_wing
+    hit_count: 3
+    is_on_field: false
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 11.0
+    actor: anastasya
+    action_id: sc_n3
+    hit_count: 4
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura, harp_proc]
+
+  - time_s: 11.0
+    actor: danica
+    action_id: storm_anchor_coord
+    hit_count: 6
+    is_on_field: false
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 11.0
+    actor: alyosha
+    action_id: burst_thunder_ground
+    hit_count: 6
+    is_on_field: false
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 11.2
+    actor: odette
+    action_id: skill_plume_stellar
+    hit_count: 3
+    is_on_field: false
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 11.5
+    actor: anastasya
+    action_id: palestar_edict_doom_1_stellar
+    hit_count: 1
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 11.5
+    actor: alyosha
+    action_id: burst_tugarin_tick
+    hit_count: 6
+    is_on_field: false
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 11.6
+    actor: odette
+    action_id: skill_wing_stellar
+    hit_count: 3
+    is_on_field: false
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  # Late N3 Window (3x N3 strings + Doom 2 + late off-field ticks; Noblesse expired at 12.7s)
+  - time_s: 14.0
+    actor: anastasya
+    action_id: stance_n1
+    hit_count: 3
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 14.4
+    actor: anastasya
+    action_id: stance_n2
+    hit_count: 6
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 14.8
+    actor: anastasya
+    action_id: stance_n3
+    hit_count: 3
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 15.0
+    actor: anastasya
+    action_id: sc_n1
+    hit_count: 3
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 15.4
+    actor: anastasya
+    action_id: sc_n2
+    hit_count: 3
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura, harp_proc]
+
+  - time_s: 15.8
+    actor: anastasya
+    action_id: sc_n3
+    hit_count: 3
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 16.0
+    actor: odette
+    action_id: skill_plume
+    hit_count: 2
+    is_on_field: false
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 16.2
+    actor: anastasya
+    action_id: palestar_edict_doom_2_stellar
+    hit_count: 1
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 16.3
+    actor: odette
+    action_id: skill_wing
+    hit_count: 2
+    is_on_field: false
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 16.5
+    actor: danica
+    action_id: storm_anchor_coord
+    hit_count: 5
+    is_on_field: false
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 16.5
+    actor: alyosha
+    action_id: burst_thunder_ground
+    hit_count: 4
+    is_on_field: false
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 16.6
+    actor: odette
+    action_id: skill_plume_stellar
+    hit_count: 2
+    is_on_field: false
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 17.0
+    actor: odette
+    action_id: skill_wing_stellar
+    hit_count: 2
+    is_on_field: false
+    enemy_aura: CRYO
+    extra_tags: [stellar_conduct_aura]
+
+  - time_s: 17.0
+    actor: alyosha
+    action_id: burst_tugarin_tick
+    hit_count: 5
+    is_on_field: false
+    extra_tags: [stellar_conduct_aura]

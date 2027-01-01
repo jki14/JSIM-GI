@@ -1,0 +1,27 @@
+schema_version: "1.0"
+id: verdict
+name: "Verdict"
+source: "Genshin Impact Wiki / HoYoLAB (Lv.90 Base ATK 674, 22.1% CRIT Rate, Makeshift Strike R1-R5)"
+weapon_type: CLAYMORE
+rarity: 5
+base_atk_lv90: 674.0
+secondary_stat:
+  stat: CRIT_RATE
+  value: 0.221
+
+static_passive_bonuses:
+  1: [{ stat: ATK_PCT, value: 0.20 }]
+  2: [{ stat: ATK_PCT, value: 0.25 }]
+  3: [{ stat: ATK_PCT, value: 0.30 }]
+  4: [{ stat: ATK_PCT, value: 0.35 }]
+  5: [{ stat: ATK_PCT, value: 0.40 }]
+
+passive_params:
+  1: { skill_dmg_per_seal: 0.18 }
+  2: { skill_dmg_per_seal: 0.225 }
+  3: { skill_dmg_per_seal: 0.27 }
+  4: { skill_dmg_per_seal: 0.315 }
+  5: { skill_dmg_per_seal: 0.36 }
+
+hooks:
+  - hook_id: verdict_passive

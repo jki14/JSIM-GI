@@ -1,0 +1,18 @@
+schema_version: "1.0"
+id: disenchantment_in_deep_shadow
+name: "Disenchantment in Deep Shadow"
+source: "Icy-Veins community database (2pc +18% ATK; 4pc +80% Superconduct / +40% Stellar-Conduct DMG & +16% CRIT Rate)"
+
+two_piece_bonuses:
+  - stat: ATK_PCT
+    value: 0.18
+
+four_piece_static_bonuses: []
+
+four_piece_params:
+  # TODO(verify): Confirm in-game 4pc CRIT Rate uptime condition (+16% vs Superconduct/Stellar-Conduct).
+  stellar_conduct_dmg_pct: 0.40
+  crit_rate_bonus: 0.16
+
+four_piece_hooks:
+  - hook_id: disenchantment_in_deep_shadow_4pc

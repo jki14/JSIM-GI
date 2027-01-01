@@ -1,0 +1,113 @@
+schema_version: "1.0"
+id: danica
+name: "Danica"
+source: "GxG Noir GNCS TC sheet (Anastasya, Sandrone, Danica tabs) + community guides"
+element: ELECTRO
+weapon_type: CLAYMORE
+rarity: 5
+
+base_stats_lv90:
+  hp: 13042.0
+  atk: 337.0
+  def: 776.0
+
+ascension_stat:
+  stat: ATK_PCT
+  value: 0.288
+
+constellation_talent_boosts:
+  # TODO(verify): Confirm C3 and C5 talent boost mapping in-game (C0/C1 used in initial profiles).
+  c3: ELEMENTAL_SKILL
+  c5: ELEMENTAL_BURST
+
+talents:
+  skill_initial:
+    talent_type: ELEMENTAL_SKILL
+    damage_element: ELECTRO
+    scaling:
+      # Skill DMG (Lv.10, verified in GNCS R335): 122.1%
+      - stat: ATK
+        mv_lv10: 1.2210
+    damage_categories: [ELEMENTAL_SKILL]
+
+  sc_entry_skill:
+    talent_type: ELEMENTAL_SKILL
+    damage_element: ELECTRO
+    scaling:
+      # Entry Skill Direct Stellar-Conduct DMG (Lv.10, verified in GNCS R399): 122.11%
+      - stat: ATK
+        mv_lv10: 1.2211
+    damage_categories: [ELEMENTAL_SKILL, STELLAR_CONDUCT]
+
+  storm_anchor_coord:
+    talent_type: ELEMENTAL_SKILL
+    damage_element: ELECTRO
+    scaling:
+      # Anchor Coordinated Attack (Lv.10, verified in GNCS R335): 68.5%
+      - stat: ATK
+        mv_lv10: 0.6850
+    damage_categories: [ELEMENTAL_SKILL]
+
+  burst_1:
+    talent_type: ELEMENTAL_BURST
+    damage_element: ELECTRO
+    scaling:
+      # Burst 1 (Lv.10, verified in GNCS R335): 134.6%
+      - stat: ATK
+        mv_lv10: 1.3460
+    damage_categories: [ELEMENTAL_BURST]
+
+  burst_2_4:
+    talent_type: ELEMENTAL_BURST
+    damage_element: ELECTRO
+    scaling:
+      # Burst 2-4 (Lv.10, verified in GNCS R335): 21.3% per hit (3 hits per Q)
+      - stat: ATK
+        mv_lv10: 0.2130
+    damage_categories: [ELEMENTAL_BURST]
+
+  burst_5:
+    talent_type: ELEMENTAL_BURST
+    damage_element: ELECTRO
+    scaling:
+      # Burst 5 (Lv.10, verified in GNCS R335): 155.9%
+      - stat: ATK
+        mv_lv10: 1.5590
+    damage_categories: [ELEMENTAL_BURST]
+
+  sc_burst_1:
+    talent_type: ELEMENTAL_BURST
+    damage_element: ELECTRO
+    scaling:
+      # SC Burst 1 Direct Stellar-Conduct DMG (Lv.10, verified in GNCS R399): 79.56%
+      - stat: ATK
+        mv_lv10: 0.7956
+    damage_categories: [ELEMENTAL_BURST, STELLAR_CONDUCT]
+
+  sc_burst_2:
+    talent_type: ELEMENTAL_BURST
+    damage_element: ELECTRO
+    scaling:
+      # SC Burst 2 Direct Stellar-Conduct DMG (Lv.10, verified in GNCS R399): 119.33%
+      - stat: ATK
+        mv_lv10: 1.1933
+    damage_categories: [ELEMENTAL_BURST, STELLAR_CONDUCT]
+
+relevant_main_stats:
+  sands: [ATK_PCT, ER_PCT]
+  goblet: [ATK_PCT, ELEMENTAL_DMG_PCT]
+  circlet: [ATK_PCT, CRIT_RATE, CRIT_DMG]
+
+candidate_weight_stats: [ATK_PCT, FLAT_ATK]
+active_supre_stats: [ATK_PCT, FLAT_ATK, CRIT_RATE, CRIT_DMG]
+has_er_damage_conversion: false
+
+hooks:
+  - hook_id: polestar_field_buff
+  - hook_id: danica_burst_buff_trigger
+    params:
+      burst_duration_s: 18.0
+  - hook_id: danica_kit_pre_hit
+    params:
+      burst_atk_share_ratio: 0.10
+      burst_atk_share_cap: 400.0

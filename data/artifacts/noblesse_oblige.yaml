@@ -1,0 +1,17 @@
+schema_version: "1.0"
+id: noblesse_oblige
+name: "Noblesse Oblige"
+source: "Genshin Impact Wiki / KQM TCL (2pc +20% Burst DMG; 4pc Burst grants party +20% ATK for 12s)"
+
+two_piece_bonuses:
+  - stat: ELEMENTAL_BURST_DMG_PCT
+    value: 0.20
+
+four_piece_static_bonuses: []
+
+four_piece_params:
+  atk_pct: 0.20
+  duration_s: 12.0
+
+four_piece_hooks:
+  - hook_id: noblesse_oblige_4pc

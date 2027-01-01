@@ -1,0 +1,25 @@
+schema_version: "1.0"
+id: favonius_lance
+name: "Favonius Lance"
+source: "Genshin Impact Wiki / HoYoLAB (Lv.90 Base ATK 565, 30.6% ER, Windfall R1-R5)"
+weapon_type: POLEARM
+rarity: 4
+base_atk_lv90: 565.0
+secondary_stat:
+  stat: ER_PCT
+  value: 0.306
+
+# TODO(verify): Confirm desired minimum CRIT Rate floor for reliable Favonius R5 procs
+# in rotation (30% is a common community baseline for multi-hit EQ supports).
+recommended_min_crit_rate_pct: 30.0
+
+static_passive_bonuses: {}
+
+passive_params:
+  1: { proc_chance: 0.60, cd_s: 12.0 }
+  2: { proc_chance: 0.70, cd_s: 10.5 }
+  3: { proc_chance: 0.80, cd_s: 9.0 }
+  4: { proc_chance: 0.90, cd_s: 7.5 }
+  5: { proc_chance: 1.00, cd_s: 6.0 }
+
+hooks: []

@@ -1,0 +1,120 @@
+schema_version: "1.0"
+id: odette
+name: "Odette"
+source: "GxG Noir GN4C & GNCS TC sheets (CharacterStats & Anastasya/Sandrone tabs) + community guides"
+element: CRYO
+weapon_type: SWORD
+rarity: 5
+
+base_stats_lv90:
+  hp: 12981.0
+  atk: 335.0
+  def: 787.0
+
+ascension_stat:
+  stat: CRIT_DMG
+  value: 0.384
+
+constellation_talent_boosts:
+  # TODO(verify): Confirm C3 and C5 talent boost mapping in-game (C0/C2 used in initial profiles).
+  c3: ELEMENTAL_SKILL
+  c5: ELEMENTAL_BURST
+
+talents:
+  skill_initial:
+    talent_type: ELEMENTAL_SKILL
+    damage_element: CRYO
+    scaling:
+      # Skill DMG (Lv.10, verified in GN4C & GNCS Odette R518/R701): 194.5%
+      - stat: ATK
+        mv_lv10: 1.9450
+    damage_categories: [ELEMENTAL_SKILL]
+
+  skill_coda_tick:
+    talent_type: ELEMENTAL_SKILL
+    damage_element: CRYO
+    scaling:
+      # Finale at Dawn Conclusion Cryo DMG (Lv.10, verified in GN4C & GNCS R518): 172.5%
+      - stat: ATK
+        mv_lv10: 1.7250
+    damage_categories: [ELEMENTAL_SKILL]
+
+  skill_plume:
+    talent_type: ELEMENTAL_SKILL
+    damage_element: CRYO
+    scaling:
+      # Featherstep DMG (Lv.10, verified in GN4C & GNCS R518/R701): 77.5%
+      - stat: ATK
+        mv_lv10: 0.7750
+    damage_categories: [ELEMENTAL_SKILL]
+
+  skill_wing:
+    talent_type: ELEMENTAL_SKILL
+    damage_element: CRYO
+    scaling:
+      # Wingstep DMG (Lv.10, verified in GN4C & GNCS R518/R701): 92.6%
+      - stat: ATK
+        mv_lv10: 0.9260
+    damage_categories: [ELEMENTAL_SKILL]
+
+  skill_coda_stellar:
+    talent_type: ELEMENTAL_SKILL
+    damage_element: CRYO
+    scaling:
+      # Finale SC Direct Stellar-Conduct DMG (Lv.10, verified in GN4C & GNCS R765): 550.37%
+      - stat: ATK
+        mv_lv10: 5.5037
+    damage_categories: [ELEMENTAL_SKILL, STELLAR_CONDUCT]
+
+  skill_plume_stellar:
+    talent_type: ELEMENTAL_SKILL
+    damage_element: CRYO
+    scaling:
+      # Featherstep SC off-field Direct Stellar-Conduct DMG (Lv.10, GN4C & GNCS R765): 48.60%
+      - stat: ATK
+        mv_lv10: 0.4860
+    damage_categories: [ELEMENTAL_SKILL, STELLAR_CONDUCT]
+
+  skill_wing_stellar:
+    talent_type: ELEMENTAL_SKILL
+    damage_element: CRYO
+    scaling:
+      # Wingstep SC off-field Direct Stellar-Conduct DMG (Lv.10, GN4C & GNCS R765): 58.20%
+      - stat: ATK
+        mv_lv10: 0.5820
+    damage_categories: [ELEMENTAL_SKILL, STELLAR_CONDUCT]
+
+  burst_finale:
+    talent_type: ELEMENTAL_BURST
+    damage_element: CRYO
+    scaling:
+      # Slash DMGx3 (198.3%*3) + Final Slash (306.5%) from GNCS R518; omitted in standard E[E] rotations
+      - stat: ATK
+        mv_lv10: 3.0650
+    damage_categories: [ELEMENTAL_BURST]
+
+relevant_main_stats:
+  sands: [ATK_PCT, EM, ER_PCT]
+  goblet: [ATK_PCT, ELEMENTAL_DMG_PCT]
+  circlet: [CRIT_RATE, CRIT_DMG, ATK_PCT]
+
+candidate_weight_stats: [ATK_PCT, FLAT_ATK, EM]
+active_supre_stats: [CRIT_RATE, CRIT_DMG, ATK_PCT, EM]
+has_er_damage_conversion: false
+
+hooks:
+  - hook_id: odette_brilliance_buff
+    params:
+      brilliance_duration_s: 22.0
+      c2_atk_pct_per_stack: 0.07
+  - hook_id: odette_kit_pre_hit
+    params:
+      marvelous_splendor_stacks: 4
+      marvelous_splendor_stacks_c1: 6
+      splendor_stellar_dmg_per_stack: 0.15
+      c2_atk_pct_per_stack: 0.07
+      c2_res_shred: 0.20
+  - hook_id: odette_c1_extra_hit
+    min_constellation: 1
+    params:
+      c1_stellar_conduct_mv: 3.00

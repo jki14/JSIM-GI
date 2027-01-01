@@ -1,0 +1,27 @@
+schema_version: "1.0"
+id: skyward_pride
+name: "Skyward Pride"
+source: "Genshin Impact Wiki / HoYoLAB (Lv.90 Base ATK 674, 36.8% ER, Sky-ripping Dragon Spine R1-R5)"
+weapon_type: CLAYMORE
+rarity: 5
+base_atk_lv90: 674.0
+secondary_stat:
+  stat: ER_PCT
+  value: 0.368
+
+static_passive_bonuses:
+  1: [{ stat: ALL_DMG_PCT, value: 0.08 }]
+  2: [{ stat: ALL_DMG_PCT, value: 0.10 }]
+  3: [{ stat: ALL_DMG_PCT, value: 0.12 }]
+  4: [{ stat: ALL_DMG_PCT, value: 0.14 }]
+  5: [{ stat: ALL_DMG_PCT, value: 0.16 }]
+
+passive_params:
+  1: { blade_mv: 0.80 }
+  2: { blade_mv: 1.00 }
+  3: { blade_mv: 1.20 }
+  4: { blade_mv: 1.40 }
+  5: { blade_mv: 1.60 }
+
+hooks:
+  - hook_id: skyward_pride_passive

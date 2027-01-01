@@ -1,0 +1,97 @@
+# Global Genshin Impact Simulation Constants (Lv. 90/90, 5-Star Lv. 20 Artifacts)
+# Percentage stats are expressed as decimal fractions (e.g. 0.466 = 46.6%); flat stats are raw numbers.
+
+schema_version: "1.0"
+source: "SPEC.md Section 2 (Genshin Impact 5-star Lv.20 main stats, 85% expected substat rolls, Lv.90 reaction multipliers)"
+
+character_level: 90
+weapon_level: 90
+default_enemy_level: 110
+default_enemy_all_res: 0.10
+
+artifact_budget:
+  base_substat_rolls: 27
+  max_rolls_per_piece: 6
+  substat_roll_quality: 0.85
+  enforce_main_stat_exclusion: true
+
+fixed_main_stats:
+  flower:
+    stat: FLAT_HP
+    value: 4780.0
+  plume:
+    stat: FLAT_ATK
+    value: 311.0
+
+variable_main_stats:
+  sands:
+    HP_PCT: 0.466
+    ATK_PCT: 0.466
+    DEF_PCT: 0.583
+    EM: 186.5
+    ER_PCT: 0.518
+  goblet:
+    HP_PCT: 0.466
+    ATK_PCT: 0.466
+    DEF_PCT: 0.583
+    EM: 186.5
+    ELEMENTAL_DMG_PCT: 0.466
+    PHYSICAL_DMG_PCT: 0.583
+  circlet:
+    HP_PCT: 0.466
+    ATK_PCT: 0.466
+    DEF_PCT: 0.583
+    EM: 186.5
+    CRIT_RATE: 0.311
+    CRIT_DMG: 0.622
+    HEALING_BONUS: 0.359
+
+substat_max_rolls:
+  HP_PCT: 0.0583
+  ATK_PCT: 0.0583
+  DEF_PCT: 0.0729
+  FLAT_HP: 298.75
+  FLAT_ATK: 19.45
+  FLAT_DEF: 23.15
+  EM: 23.31
+  ER_PCT: 0.0648
+  CRIT_RATE: 0.0389
+  CRIT_DMG: 0.0777
+
+substat_expected_rolls:
+  HP_PCT: 0.049555
+  ATK_PCT: 0.049555
+  DEF_PCT: 0.061965
+  FLAT_HP: 253.9375
+  FLAT_ATK: 16.5325
+  FLAT_DEF: 19.6775
+  EM: 19.8135
+  ER_PCT: 0.055080
+  CRIT_RATE: 0.033065
+  CRIT_DMG: 0.066045
+
+reactions:
+  level_90_base_multiplier: 1446.853458
+  amplifying_multipliers:
+    VAPORIZE_FORWARD: 2.0
+    VAPORIZE_REVERSE: 1.5
+    MELT_FORWARD: 2.0
+    MELT_REVERSE: 1.5
+  additive_multipliers:
+    AGGRAVATE: 1.15
+    SPREAD: 1.25
+  transformative_multipliers:
+    SWIRL: 0.6
+    ELECTRO_CHARGED: 1.2
+    OVERLOAD: 2.0
+    SUPERCONDUCT: 0.5
+    SHATTER: 1.5
+    BLOOM: 2.0
+    BURGEON: 3.0
+    HYPERBLOOM: 3.0
+    BURNING: 0.25
+  custom_reaction_multipliers: {}
+  # TODO(verify): Confirm exact Direct Stellar-Conduct EM conversion formula constants
+  # (currently modeled as 6 * EM / (EM + 2000), matching community Lunar/Stellar Glimmer sheets).
+  stellar_em_numerator: 6.0
+  stellar_em_denominator: 2000.0

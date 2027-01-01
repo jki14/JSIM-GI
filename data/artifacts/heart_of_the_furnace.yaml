@@ -1,0 +1,20 @@
+schema_version: "1.0"
+id: heart_of_the_furnace
+name: "Heart of the Furnace"
+source: "Icy-Veins / GameWith community database (2pc +18% ATK; 4pc +12% self ATK for 12s & +50% team Stellar Glimmer DMG)"
+
+two_piece_bonuses:
+  - stat: ATK_PCT
+    value: 0.18
+
+four_piece_static_bonuses: []
+
+four_piece_params:
+  # TODO(verify): Confirm in-game 4pc numbers (+12% self ATK 12s, +50% non-stacking team Stellar Glimmer DMG).
+  self_atk_pct: 0.12
+  duration_s: 12.0
+  team_stellar_glimmer_dmg_pct: 0.50
+
+four_piece_hooks:
+  - hook_id: heart_of_the_furnace_4pc_trigger
+  - hook_id: heart_of_the_furnace_4pc_bonus

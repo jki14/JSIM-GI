@@ -1,0 +1,108 @@
+schema_version: "1.0"
+id: sandrone
+name: "Sandrone (The Marionette)"
+source: "GxG Noir GN4C & GNCS TC sheets (Sandrone tabs) + community kit references"
+element: CRYO
+weapon_type: CLAYMORE
+rarity: 5
+
+base_stats_lv90:
+  # TODO(verify): Base ATK (342) and DEF (752) verified in both TC sheets; Beebom lists HP 13226
+  # while sheets use placeholder 9895 (HP does not affect Sandrone's ATK-scaling damage).
+  hp: 13226.0
+  atk: 342.0
+  def: 752.0
+
+ascension_stat:
+  stat: CRIT_RATE
+  value: 0.192
+
+constellation_talent_boosts:
+  # TODO(verify): Confirm C3 and C5 talent boost mapping in-game (C0 used in team_profile_2).
+  c3: NORMAL_ATTACK
+  c5: ELEMENTAL_BURST
+
+talents:
+  ca_sweeping_fire:
+    talent_type: CHARGED_ATTACK
+    damage_element: CRYO
+    scaling:
+      # Charged Attack Sweeping Fire DMG (Lv.10, verified in GN4C & GNCS R152): 85.0%
+      - stat: ATK
+        mv_lv10: 0.8500
+    damage_categories: [CHARGED_ATTACK]
+
+  ca_condensed_beam_cryo:
+    talent_type: CHARGED_ATTACK
+    damage_element: CRYO
+    scaling:
+      # Charged Attack Condensed Beam Cryo DMG (Lv.10, verified in GNCS R152): 242.3%
+      - stat: ATK
+        mv_lv10: 2.4230
+    damage_categories: [CHARGED_ATTACK]
+
+  ca_condensed_beam_stellar:
+    talent_type: CHARGED_ATTACK
+    damage_element: CRYO
+    scaling:
+      # Stellar CA Direct Stellar-Conduct DMG (Lv.10, verified in GN4C & GNCS R216): 161.5%
+      - stat: ATK
+        mv_lv10: 1.6150
+    damage_categories: [CHARGED_ATTACK, STELLAR_CONDUCT]
+
+  skill_prism_shot_cryo:
+    talent_type: ELEMENTAL_SKILL
+    damage_element: CRYO
+    scaling:
+      # Prism Shot DMG*2 (Lv.10, verified in GN4C & GNCS R152): 58.32% per hit (2 hits per E)
+      - stat: ATK
+        mv_lv10: 0.5832
+    damage_categories: [ELEMENTAL_SKILL]
+
+  skill_prism_shot_stellar:
+    talent_type: ELEMENTAL_SKILL
+    damage_element: CRYO
+    scaling:
+      # Stellar E Direct Stellar-Conduct DMG (Lv.10, verified in GN4C & GNCS R216): 38.80% per hit
+      # (4 hits per E cast -> 155.2% per E, 12 hits across 3 Es in 3[CE] Q).
+      - stat: ATK
+        mv_lv10: 0.3880
+    damage_categories: [ELEMENTAL_SKILL, STELLAR_CONDUCT]
+
+  burst_bombardment:
+    talent_type: ELEMENTAL_BURST
+    damage_element: CRYO
+    scaling:
+      # Bombardment DMG*3 (Lv.10, verified in GN4C & GNCS R152): 158.79% per hit (3 hits per Q)
+      - stat: ATK
+        mv_lv10: 1.5879
+    damage_categories: [ELEMENTAL_BURST]
+
+  burst_ray_stellar:
+    talent_type: ELEMENTAL_BURST
+    damage_element: CRYO
+    scaling:
+      # Stellar Q Direct Stellar-Conduct DMG (Lv.10, verified in GN4C & GNCS R216): 397.0%
+      # (multiplied by 2.0x with 10 Refined Tactics stacks via sandrone_passives_pre_hit).
+      - stat: ATK
+        mv_lv10: 3.9700
+    damage_categories: [ELEMENTAL_BURST, STELLAR_CONDUCT]
+
+relevant_main_stats:
+  sands: [ATK_PCT, EM, ER_PCT]
+  goblet: [ATK_PCT, ELEMENTAL_DMG_PCT]
+  circlet: [CRIT_RATE, CRIT_DMG]
+
+candidate_weight_stats: [ATK_PCT, FLAT_ATK, EM]
+active_supre_stats: [CRIT_RATE, CRIT_DMG, ATK_PCT, EM]
+has_er_damage_conversion: false
+
+hooks:
+  - hook_id: polestar_field_buff
+  - hook_id: sandrone_passives_pre_hit
+    params:
+      a1_per_100_atk: 0.007
+      a1_cap: 0.14
+      self_em_bonus: 160.0
+      default_refined_tactics_stacks: 10
+      refined_tactics_per_stack: 0.10

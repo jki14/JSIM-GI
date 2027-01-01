@@ -1,0 +1,27 @@
+schema_version: "1.0"
+id: skyward_harp
+name: "Skyward Harp"
+source: "Genshin Impact Wiki / GameWith / HoYoLAB (Lv.90 Base ATK 674, 22.1% CRIT Rate, Echoing Ballad R1-R5)"
+weapon_type: BOW
+rarity: 5
+base_atk_lv90: 674.0
+secondary_stat:
+  stat: CRIT_RATE
+  value: 0.221
+
+static_passive_bonuses:
+  1: [{ stat: CRIT_DMG, value: 0.20 }]
+  2: [{ stat: CRIT_DMG, value: 0.25 }]
+  3: [{ stat: CRIT_DMG, value: 0.30 }]
+  4: [{ stat: CRIT_DMG, value: 0.35 }]
+  5: [{ stat: CRIT_DMG, value: 0.40 }]
+
+passive_params:
+  1: { proc_chance: 0.60, proc_mv: 1.25, cd_s: 4.0 }
+  2: { proc_chance: 0.70, proc_mv: 1.25, cd_s: 3.5 }
+  3: { proc_chance: 0.80, proc_mv: 1.25, cd_s: 3.0 }
+  4: { proc_chance: 0.90, proc_mv: 1.25, cd_s: 2.5 }
+  5: { proc_chance: 1.00, proc_mv: 1.25, cd_s: 2.0 }
+
+hooks:
+  - hook_id: skyward_harp_passive

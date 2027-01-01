@@ -1,0 +1,222 @@
+schema_version: "1.0"
+id: anastasya
+name: "Anastasya (The Tsaritsa)"
+source: "GxG Noir GN4C & GNCS TC sheets (Anastasya tabs) + community kit references"
+element: CRYO
+weapon_type: BOW
+rarity: 5
+
+base_stats_lv90:
+  hp: 12736.0
+  atk: 356.0
+  def: 779.0
+
+ascension_stat:
+  stat: CRIT_DMG
+  value: 0.384
+
+constellation_talent_boosts:
+  # TODO(verify): Confirm C3 and C5 talent boost mapping in-game (C2 used in team_profile_1).
+  c3: ELEMENTAL_SKILL
+  c5: ELEMENTAL_BURST
+
+talents:
+  skill_tap:
+    talent_type: ELEMENTAL_SKILL
+    damage_element: CRYO
+    scaling:
+      # Tap Initial DMG (Lv.10, verified in GN4C & GNCS Anastasya R152): 212.76%
+      - stat: ATK
+        mv_lv10: 2.1276
+    damage_categories: [ELEMENTAL_SKILL]
+
+  skill_hold:
+    talent_type: ELEMENTAL_SKILL
+    damage_element: CRYO
+    scaling:
+      # Hold Initial DMG (Lv.10, verified in GN4C & GNCS Anastasya R152): 283.68%
+      - stat: ATK
+        mv_lv10: 2.8368
+    damage_categories: [ELEMENTAL_SKILL]
+
+  crown_cryo:
+    talent_type: ELEMENTAL_SKILL
+    damage_element: CRYO
+    scaling:
+      # Palestar Crown DMG (Lv.10, verified in GN4C & GNCS R152): 115.20%
+      - stat: ATK
+        mv_lv10: 1.1520
+    damage_categories: [ELEMENTAL_SKILL]
+
+  stance_n1:
+    talent_type: NORMAL_ATTACK
+    damage_element: CRYO
+    scaling:
+      # 1-hit Cryo DMG (Lv.10, verified in GN4C & GNCS R152): 112.86%
+      - stat: ATK
+        mv_lv10: 1.1286
+    damage_categories: [NORMAL_ATTACK]
+
+  stance_n2:
+    talent_type: NORMAL_ATTACK
+    damage_element: CRYO
+    scaling:
+      # 2-hit Cryo DMG*2 (Lv.10, verified in GN4C & GNCS R152): 59.13% per hit (2 hits per N2)
+      - stat: ATK
+        mv_lv10: 0.5913
+    damage_categories: [NORMAL_ATTACK]
+
+  stance_n3:
+    talent_type: NORMAL_ATTACK
+    damage_element: CRYO
+    scaling:
+      # 3-hit Cryo DMG (Lv.10, verified in GN4C & GNCS R152): 143.55%
+      - stat: ATK
+        mv_lv10: 1.4355
+    damage_categories: [NORMAL_ATTACK]
+
+  stance_n4:
+    talent_type: NORMAL_ATTACK
+    damage_element: CRYO
+    scaling:
+      # 4-hit Cryo DMG*3 (Lv.10, verified in GN4C & GNCS R152): 52.95% per hit
+      - stat: ATK
+        mv_lv10: 0.5295
+    damage_categories: [NORMAL_ATTACK]
+
+  stance_n5:
+    talent_type: NORMAL_ATTACK
+    damage_element: CRYO
+    scaling:
+      # 5-hit Cryo DMG*3 (Lv.10, verified in GN4C & GNCS R152): 63.78% per hit
+      - stat: ATK
+        mv_lv10: 0.6378
+    damage_categories: [NORMAL_ATTACK]
+
+  sc_n1:
+    talent_type: NORMAL_ATTACK
+    damage_element: CRYO
+    scaling:
+      # Direct Stellar-Conduct N1 (Lv.10, verified in GN4C & GNCS R216): 78.01%
+      - stat: ATK
+        mv_lv10: 0.7801
+    damage_categories: [NORMAL_ATTACK, STELLAR_CONDUCT]
+
+  sc_n2:
+    talent_type: NORMAL_ATTACK
+    damage_element: CRYO
+    scaling:
+      # Direct Stellar-Conduct N2 (Lv.10, verified in GN4C & GNCS R216): 81.74%
+      - stat: ATK
+        mv_lv10: 0.8174
+    damage_categories: [NORMAL_ATTACK, STELLAR_CONDUCT]
+
+  sc_n3:
+    talent_type: NORMAL_ATTACK
+    damage_element: CRYO
+    scaling:
+      # Direct Stellar-Conduct N3 (Lv.10, verified in GN4C & GNCS R216): 99.20%
+      - stat: ATK
+        mv_lv10: 0.9920
+    damage_categories: [NORMAL_ATTACK, STELLAR_CONDUCT]
+
+  sc_n4:
+    talent_type: NORMAL_ATTACK
+    damage_element: CRYO
+    scaling:
+      # Direct Stellar-Conduct N4 (Lv.10, verified in GN4C & GNCS R216): 113.40%
+      - stat: ATK
+        mv_lv10: 1.1340
+    damage_categories: [NORMAL_ATTACK, STELLAR_CONDUCT]
+
+  sc_n5:
+    talent_type: NORMAL_ATTACK
+    damage_element: CRYO
+    scaling:
+      # Direct Stellar-Conduct N5 (Lv.10, verified in GN4C & GNCS R216): 138.37%
+      - stat: ATK
+        mv_lv10: 1.3837
+    damage_categories: [NORMAL_ATTACK, STELLAR_CONDUCT]
+
+  burst_to_new_world:
+    talent_type: ELEMENTAL_BURST
+    damage_element: CRYO
+    scaling:
+      # To a New World (Lv.10, verified in GN4C & GNCS R152): 360.70%
+      - stat: ATK
+        mv_lv10: 3.6070
+    damage_categories: [ELEMENTAL_BURST]
+
+  palestar_edict_doom_1_cryo:
+    talent_type: ELEMENTAL_BURST
+    damage_element: CRYO
+    scaling:
+      # Doom 1st Stage*5 Cryo DMG (Lv.10, verified in GN4C & GNCS R152): 48.10% per hit (5 hits)
+      - stat: ATK
+        mv_lv10: 0.4810
+    damage_categories: [ELEMENTAL_BURST]
+
+  palestar_edict_doom_1_stellar:
+    talent_type: ELEMENTAL_BURST
+    damage_element: CRYO
+    scaling:
+      # Doom 1 Direct Stellar-Conduct (Lv.10, verified in GN4C & GNCS R216): 120.24%
+      - stat: ATK
+        mv_lv10: 1.2024
+    damage_categories: [ELEMENTAL_BURST, STELLAR_CONDUCT]
+
+  palestar_edict_doom_2_stellar:
+    talent_type: ELEMENTAL_BURST
+    damage_element: CRYO
+    scaling:
+      # Doom 2 Direct Stellar-Conduct (Lv.10, verified in GN4C & GNCS R216): 200.40%
+      - stat: ATK
+        mv_lv10: 2.0040
+    damage_categories: [ELEMENTAL_BURST, STELLAR_CONDUCT]
+
+  palestar_edict_doom_3_stellar:
+    talent_type: ELEMENTAL_BURST
+    damage_element: CRYO
+    scaling:
+      # Doom 3 Direct Stellar-Conduct (Lv.10, verified in GN4C & GNCS R216): 280.56%
+      - stat: ATK
+        mv_lv10: 2.8056
+    damage_categories: [ELEMENTAL_BURST, STELLAR_CONDUCT]
+
+  burst_evernight_stellar:
+    talent_type: ELEMENTAL_BURST
+    damage_element: CRYO
+    scaling:
+      # The Evernight Yields to Dawn Direct Stellar-Conduct (Lv.10, GN4C & GNCS R216): 561.12%
+      - stat: ATK
+        mv_lv10: 5.6112
+    damage_categories: [ELEMENTAL_BURST, STELLAR_CONDUCT]
+
+relevant_main_stats:
+  sands: [ATK_PCT, ER_PCT, EM]
+  goblet: [ATK_PCT, ELEMENTAL_DMG_PCT]
+  circlet: [CRIT_RATE, CRIT_DMG]
+
+candidate_weight_stats: [ATK_PCT, FLAT_ATK, EM]
+active_supre_stats: [CRIT_RATE, CRIT_DMG, ATK_PCT, EM]
+has_er_damage_conversion: false
+
+hooks:
+  - hook_id: polestar_field_buff
+  - hook_id: anastasya_accolades_buff
+    params:
+      accolade_crit_dmg: 0.12
+      accolade_duration_s: 20.0
+      c1_cryo_atk_pct: 0.15
+      c1_non_cryo_em: 60.0
+      c2_love_stellar_cd: 0.50
+  - hook_id: anastasya_kit_pre_hit
+    params:
+      stellar_mult_per_100_atk: 0.007
+      stellar_mult_cap: 0.14
+      honor_stellar_crit_dmg: 0.40
+      accolade_crit_dmg: 0.12
+      c1_cryo_atk_pct: 0.15
+      c1_non_cryo_em: 60.0
+      c2_stellar_elevation: 1.05
+      c2_honor_mv_scale: 1.30

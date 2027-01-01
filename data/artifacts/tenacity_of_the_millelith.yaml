@@ -1,0 +1,17 @@
+schema_version: "1.0"
+id: tenacity_of_the_millelith
+name: "Tenacity of the Millelith"
+source: "Genshin Impact Wiki / KQM TCL (2pc +20% HP; 4pc Skill hit grants party +20% ATK for 3s)"
+
+two_piece_bonuses:
+  - stat: HP_PCT
+    value: 0.20
+
+four_piece_static_bonuses: []
+
+four_piece_params:
+  atk_pct: 0.20
+  duration_s: 3.0
+
+four_piece_hooks:
+  - hook_id: tenacity_of_the_millelith_4pc

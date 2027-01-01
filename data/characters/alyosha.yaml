@@ -1,0 +1,87 @@
+schema_version: "1.0"
+id: alyosha
+name: "Alyosha"
+source: "GxG Noir GN4C & GNCS TC sheets (Anastasya & Danica tabs) + GameWith JP"
+element: ELECTRO
+weapon_type: POLEARM
+rarity: 4
+
+base_stats_lv90:
+  hp: 11962.0
+  atk: 265.0
+  def: 703.0
+
+ascension_stat:
+  # TODO(verify): GameWith lists 26.7% ER ascension; GxG Noir DB lists 26.5% (0.2% delta).
+  stat: ER_PCT
+  value: 0.267
+
+constellation_talent_boosts:
+  c3: ELEMENTAL_SKILL
+  c5: ELEMENTAL_BURST
+
+talents:
+  skill_cast:
+    talent_type: ELEMENTAL_SKILL
+    damage_element: ELECTRO
+    scaling:
+      # Tap DMG Lv.13 verified in GN4C Anastasya & GNCS Danica R335: 609.6%
+      # TODO(verify): Exact Lv.10 MV derived from standard 1.80/2.125 ratio (516.37%); C6 uses Lv.13.
+      - stat: ATK
+        mv_lv10: 5.1637
+        mv_lv13: 6.0960
+    damage_categories: [ELEMENTAL_SKILL]
+
+  skill_hold:
+    talent_type: ELEMENTAL_SKILL
+    damage_element: ELECTRO
+    scaling:
+      # Hold DMG Lv.13 verified in GN4C Anastasya & GNCS Danica R335: 761.6%
+      - stat: ATK
+        mv_lv10: 6.4512
+        mv_lv13: 7.6160
+    damage_categories: [ELEMENTAL_SKILL]
+
+  burst_thunder_ground:
+    talent_type: ELEMENTAL_BURST
+    damage_element: ELECTRO
+    scaling:
+      # Thunder Hunting Ground DMG Lv.13 verified in GN4C Anastasya & GNCS Danica R335: 159.3%
+      - stat: ATK
+        mv_lv10: 1.3494
+        mv_lv13: 1.5930
+    damage_categories: [ELEMENTAL_BURST]
+
+  burst_tugarin_tick:
+    talent_type: ELEMENTAL_BURST
+    damage_element: ELECTRO
+    scaling:
+      # Tugarin DMG Lv.13 verified in GN4C Anastasya & GNCS Danica R335: 106.7%
+      - stat: ATK
+        mv_lv10: 0.9038
+        mv_lv13: 1.0670
+    damage_categories: [ELEMENTAL_BURST]
+
+relevant_main_stats:
+  sands: [ER_PCT, ATK_PCT]
+  goblet: [ELEMENTAL_DMG_PCT, ATK_PCT]
+  circlet: [CRIT_RATE, CRIT_DMG, ATK_PCT]
+
+candidate_weight_stats: [ATK_PCT, FLAT_ATK, ER_PCT]
+active_supre_stats: [CRIT_RATE, CRIT_DMG, ATK_PCT, ER_PCT]
+has_er_damage_conversion: true
+
+hooks:
+  - hook_id: alyosha_hunters_precision_buff
+    params:
+      atk_pct_lv10: 0.212
+      atk_pct_lv13: 0.2502
+      stellar_conduct_dmg_per_stack: 0.20
+      c6_em_bonus: 100.0
+      duration_s: 16.0
+  - hook_id: alyosha_a4_er_dmg
+    params:
+      # Verified in latest GN4C Anastasya & GNCS Danica tabs (J266 * 25%).
+      # TODO(verify): Confirm exact A4 cap (75% vs 70%; older GN4C Sandrone tab used 0.35 * ER).
+      dmg_per_er_ratio: 0.25
+      max_dmg_bonus: 0.75
